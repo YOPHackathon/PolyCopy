@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.git
+.gitignore
+.env
+Dockerfile
+# nginx.conf
+refactor.cjs
+add_dark_mode.cjs
+README.md
+npm-debug.log

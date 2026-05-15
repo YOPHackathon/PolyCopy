@@ -1,0 +1,103 @@
+version: '3.8'
+
+x-shared-env: &shared-env
+# Define the mongoDB URL and DB name once
+  MONGODB_URI: &mongo_uri mongodb://mongodb:27017 # can also be not local
+  MONGO_URL: *mongo_uri
+  MONGO_URI: *mongo_uri
+  MONGODB_DB_NAME: &mongo_db Hackathon
+  MONGO_DB: *mongo_db
+  MONGO_COLLECTION: wallets
+  UPSTASH_REDIS_URL: ${UPSTASH_TCP_URL}
+  UPSTASH_REDIS_TOKEN: ${UPSTASH_REST_TOKEN}
+  UPSTASH_QUEUE_NAME: ${UPSTASH_QUEUE_NAME:-new-users}
+  POLL_INTERVAL: ${POLL_INTERVAL:-0.5}
+  POLYMARKET_TRADES_URL: ${POLYMARKET_TRADES_URL:-https://data-api.polymarket.com/trades}
+  LEADERBOARD_URL: ${LEADERBOARD_URL:-https://data-api.polymarket.com/v1/leaderboard}
+  LEADERBOARD_POLL_INTERVAL: ${LEADERBOARD_POLL_INTERVAL:-180}
+  LEADERBOARD_LIMIT: ${LEADERBOARD_LIMIT:-1000}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+  OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+  REDIS_POLL_INTERVAL: ${REDIS_POLL_INTERVAL:-5}
+  LLM_MODEL: ${LLM_MODEL:-openai/gpt-4o-mini}
+  REDIS_QUEUE_KEY: ${REDIS_QUEUE_KEY:-new-users}
+  REDIS_EVAL_QUEUE_KEY: ${REDIS_EVAL_QUEUE_KEY:-wallets-to-eval}
+  REDIS_DEAD_LETTER_KEY: ${REDIS_DEAD_LETTER_KEY:-eval_dead_letters}
+  REPORT_TTL_HOURS: ${REPORT_TTL_HOURS:-24}
+
+services:
+# In order to use the local mongoDB, uncomment the following lines:
+  # mongodb:
+  #   image: mongo:latest
+  #   ports:
+  #     - "27017:27017"
+  #   volumes:
+  #     - mongodb_data:/data/db
+  #   restart: unless-stopped
+  #   container_name: polycopy-mongodb
+
+  crawler:
+    build:
+      context: ./Crawler
+      dockerfile: Dockerfile
+    environment:
+      <<: *shared-env
+      UPSTASH_REDIS_URL: ${UPSTASH_REST_URL}
+    # In order to use the local mongoDB, uncomment the following line:
+    # depends_on:
+    #   - mongodb
+    restart: unless-stopped
+    container_name: polycopy-crawler
+
+  metrics-agent:
+    build:
+      context: ./Metrics-Agent
+      dockerfile: Dockerfile
+    environment:
+      <<: *shared-env
+    # In order to use the local mongoDB, uncomment the following line:
+    # depends_on:
+    #   - mongodb
+    restart: unless-stopped
+    container_name: polycopy-metrics-agent
+
+  evaluation-agent:
+    build:
+      context: ./Evaluation-Agent
+      dockerfile: Dockerfile
+    environment:
+      <<: *shared-env
+    # In order to use the local mongoDB, uncomment the following line:
+    # depends_on:
+    #   - mongodb
+    restart: unless-stopped
+    container_name: polycopy-evaluation-agent
+
+  simulator-backend:
+    build:
+      context: ./Simulator-main/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      <<: *shared-env
+    # In order to use the local mongoDB, uncomment the following line:
+    # depends_on:
+    #   - mongodb
+    restart: always
+    container_name: polycopy-simulator-backend
+
+  simulator-frontend:
+    build:
+      context: ./Simulator-main/frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:80"
+    depends_on:
+      - simulator-backend
+    restart: always
+    container_name: polycopy-simulator-frontend
+
+# In order to use the local mongoDB, uncomment the following line:
+# volumes:
+#   mongodb_data:

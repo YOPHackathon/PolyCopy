@@ -1,0 +1,213 @@
+{
+  "wallet_address": "0xd13d7f92e0f56784e2b0d5d771e85bdf587a28c8",
+  "generated_at": "2026-05-14T15:50:19.183622+00:00",
+  "config": {
+    "copy_delay_seconds": 3,
+    "copy_sample_size": 20,
+    "copy_simulation_size_usd": 100,
+    "lookback_days": 180,
+    "rolling_winrate_window": 10
+  },
+  "total_trades": 1896,
+  "resolved_trades": 71,
+  "unresolved_trades": 1825,
+  "total_markets": 634,
+  "total_positions": 95,
+  "activity": {
+    "first_trade": "2026-04-12T13:49:03+00:00",
+    "last_trade": "2026-05-14T12:54:13+00:00",
+    "trading_span_days": 32.0,
+    "total_trades": 1896,
+    "avg_trades_per_day": 59.32,
+    "unique_markets": 906,
+    "active_positions": 95,
+    "buy_count": 1140,
+    "sell_count": 756
+  },
+  "performance": {
+    "roi_total": -0.951248,
+    "roi_30d": -0.951248,
+    "roi_90d": -0.951248,
+    "total_pnl_usd": -394.06,
+    "total_volume_usd": 414.26,
+    "win_rate_mean": 0.0141,
+    "avg_edge": 1.0,
+    "avg_win_usd": 10.1,
+    "avg_loss_usd": -5.77,
+    "profit_factor": 0.025,
+    "brier_score": 0.228239,
+    "drawdown_max_usd": 356.49,
+    "drawdown_max_pct": 3564874274705.052,
+    "win_streak_max": 1,
+    "loss_streak_max": 42,
+    "active_months": 2,
+    "positions_per_month": 35.5,
+    "total_resolved": 71,
+    "total_wins": 1,
+    "total_losses": 70
+  },
+  "consistency": {
+    "rolling_window_size": 10,
+    "rolling_win_rate_mean": 0.0161,
+    "win_rate_std": 0.0368,
+    "win_rate_min": 0.0,
+    "win_rate_max": 0.1,
+    "win_rate_trend": {
+      "slope": 0.000353,
+      "r_squared": 0.0294,
+      "p_value": 0.182505,
+      "classification": "stable"
+    },
+    "monthly_roi_std": 0.084081,
+    "monthly_roi_mean": -0.915919,
+    "monthly_roi_values": {
+      "2026-04": -1.0,
+      "2026-05": -0.831837
+    },
+    "recent_vs_early_win_rate_delta": 0.0,
+    "n_rolling_windows": 62,
+    "n_months_analyzed": 2
+  },
+  "sizing": {
+    "avg_position_usd": 11.81,
+    "median_bet_size_usd": 1.93,
+    "position_size_variance": 3.7958,
+    "largest_single_bet_usd": 1097.56,
+    "smallest_single_bet_usd": 0.01,
+    "total_volume_usd": 22392.84,
+    "n_trades": 1896,
+    "bet_size_trend": {
+      "classification": "decreasing",
+      "first_half_avg_usd": 17.38,
+      "second_half_avg_usd": 6.24,
+      "ratio": 0.3593
+    },
+    "pct_bets_won_by_size_bucket": {
+      "small_under_100": {
+        "win_rate": 0.0143,
+        "n_bets": 70,
+        "n_wins": 1
+      },
+      "medium_100_to_500": {
+        "win_rate": 0.0,
+        "n_bets": 1,
+        "n_wins": 0
+      }
+    },
+    "size_distribution_percentiles": {
+      "p10": 0.95,
+      "p25": 1.0,
+      "p50": 1.93,
+      "p75": 7.7,
+      "p90": 20.0,
+      "p99": 166.95
+    }
+  },
+  "sectors": {
+    "sectors": {
+      "Entertainment": {
+        "n_bets": 71,
+        "roi": -0.951248,
+        "total_pnl_usd": -394.06,
+        "total_volume_usd": 414.26,
+        "allocation_pct": 1.0,
+        "win_rate_mean": 0.0141,
+        "win_rate_std": 0.0368
+      }
+    },
+    "alpha_zones": [
+      {
+        "sector": "Entertainment",
+        "roi": -0.951248,
+        "n_bets": 71,
+        "roi_vs_overall": 1.0
+      }
+    ],
+    "blind_spots": [
+      {
+        "sector": "Entertainment",
+        "roi": -0.951248,
+        "allocation_pct": 1.0,
+        "n_bets": 71,
+        "total_loss_usd": -394.06
+      }
+    ],
+    "n_sectors": 1,
+    "classification_method": "keyword"
+  },
+  "style": {
+    "avg_entry_probability": 0.45,
+    "median_entry_probability": 0.5,
+    "entry_probability_std": 0.1604,
+    "avg_days_to_expiry_at_entry": 89.84,
+    "median_days_to_expiry_at_entry": 89.91,
+    "time_horizon_profile": "long-horizon",
+    "longshot_bias_score": -1.0,
+    "longshot_n_trades": 9,
+    "contrarian_score": 0.5634,
+    "position_reversal_rate": 0.4863,
+    "position_reversals_count": 922,
+    "pct_bets_new_markets": 0.0,
+    "new_market_trades_count": 0,
+    "trade_frequency": {
+      "avg_seconds_between_trades": 1457.26,
+      "median_seconds_between_trades": 128.0,
+      "std_seconds_between_trades": 12109.47,
+      "min_seconds_between_trades": 0.0,
+      "max_seconds_between_trades": 335818.0,
+      "avg_trades_per_day": 59.29,
+      "classification": "high_frequency"
+    },
+    "profit_realization": {
+      "avg_duration_hours": 2156.24,
+      "median_duration_hours": 2157.75,
+      "std_duration_hours": 152.27,
+      "min_duration_hours": 1871.25,
+      "max_duration_hours": 2429.25,
+      "avg_duration_days": 89.84,
+      "variance_days": 40.2539,
+      "avg_winning_trade_duration_days": 88.91,
+      "avg_losing_trade_duration_days": 89.86
+    },
+    "timing_patterns": {
+      "peak_trading_hour_utc": 16,
+      "weekend_trading_pct": 0.2489,
+      "hour_distribution": {
+        "0": 52,
+        "1": 47,
+        "2": 15,
+        "3": 21,
+        "4": 57,
+        "5": 16,
+        "6": 55,
+        "7": 33,
+        "8": 73,
+        "9": 79,
+        "10": 130,
+        "11": 129,
+        "12": 91,
+        "13": 98,
+        "14": 140,
+        "15": 226,
+        "16": 278,
+        "17": 168,
+        "18": 92,
+        "19": 35,
+        "20": 21,
+        "23": 40
+      }
+    },
+    "avg_conviction": 0.099,
+    "high_conviction_pct": 0.1408,
+    "unique_markets_traded": 906,
+    "avg_trades_per_market": 2.09,
+    "top3_market_concentration": 0.1664
+  },
+  "copy_simulation": {
+    "error": "No copy simulation samples available"
+  },
+  "data_notes": [
+    "MongoDB was not available \u2014 data not persisted to database",
+    "Copy simulation unavailable \u2014 no price history found for sampled trades"
+  ]
+}
